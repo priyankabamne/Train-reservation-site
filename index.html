@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RailStream - Train Reservation System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo"><i class="fa-solid fa-train"></i> RailStream</a>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">Schedules</a></li>
+                <li><a href="#">Contact</a></li>
+                <li id="user-profile" class="hidden"><span id="username-display"></span> <a href="#" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <!-- Auth Section -->
+        <section id="auth-section" class="card">
+            <div class="auth-tabs">
+                <button id="tab-login" class="tab-btn active">Login</button>
+                <button id="tab-register" class="tab-btn">Register</button>
+            </div>
+            
+            <form id="login-form" class="auth-form">
+                <h2>Welcome Back</h2>
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+
+            <form id="register-form" class="auth-form hidden">
+                <h2>Create Account</h2>
+                <div class="form-group">
+                    <label for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+        </section>
+
+        <!-- Search & Booking Dashboard -->
+        <section id="dashboard-section" class="hidden">
+            <!-- Search Form Card -->
+            <div class="card search-card">
+                <h2><i class="fa-solid fa-magnifying-glass"></i> Search Trains</h2>
+                <form id="search-form" class="search-grid">
+                    <div class="form-group">
+                        <label for="from-station">From</label>
+                        <select id="from-station" required>
+                            <option value="">Select Origin</option>
+                            <option value="New Delhi">New Delhi (NDLS)</option>
+                            <option value="Mumbai Central">Mumbai Central (MMCT)</option>
+                            <option value="Bengaluru">Bengaluru (SBC)</option>
+                            <option value="Kolkata">Kolkata (HWH)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="to-station">To</label>
+                        <select id="to-station" required>
+                            <option value="">Select Destination</option>
+                            <option value="New Delhi">New Delhi (NDLS)</option>
+                            <option value="Mumbai Central">Mumbai Central (MMCT)</option>
+                            <option value="Bengaluru">Bengaluru (SBC)</option>
+                            <option value="Kolkata">Kolkata (HWH)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="travel-date">Date of Journey</label>
+                        <input type="date" id="travel-date" required>
+                    </div>
+                    <div class="form-group btn-container">
+                        <button type="submit" class="btn btn-primary search-btn">Find Trains</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-container" class="hidden">
+                <h3>Available Trains</h3>
+                <div id="trains-list"></div>
+            </div>
+
+            <!-- Seat Selection Modal Layout -->
+            <div id="booking-modal" class="modal hidden">
+                <div class="modal-content card">
+                    <span class="close-modal">&times;</span>
+                    <h3>Select Your Seats for <span id="modal-train-name"></span></h3>
+                    <p class="modal-route">Route: <span id="modal-route-text"></span> | Price per seat: ₹<span id="modal-price"></span></p>
+                    
+                    <div class="seat-map-container">
+                        <div class="seat-legend">
+                            <span class="legend-item"><span class="seat-sample available"></span> Available</span>
+                            <span class="legend-item"><span class="seat-sample selected"></span> Selected</span>
+                            <span class="legend-item"><span class="seat-sample occupied"></span> Booked</span>
+                        </div>
+                        <div id="seat-grid" class="seat-grid"></div>
+                    </div>
+
+                    <div class="booking-summary">
+                        <p>Selected Seats: <span id="selected-seats-count">None</span></p>
+                        <p>Total Fare: <strong>₹<span id="total-fare-amount">0</span></strong></p>
+                        <button id="confirm-booking-btn" class="btn btn-success" disabled>Confirm Booking</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking History -->
+            <div class="card history-card">
+                <h3><i class="fa-solid fa-ticket"></i> Your Bookings</h3>
+                <div class="table-responsive">
+                    <table class="tickets-table">
+                        <thead>
+                            <tr>
+                                <th>PNR / Booking ID</th>
+                                <th>Train</th>
+                                <th>Route</th>
+                                <th>Date</th>
+                                <th>Seats</th>
+                                <th>Fare</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookings-tbody">
+                            <tr>
+                                <td colspan="7" class="empty-table">No recent bookings found.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 RailStream Academic Project. Built with VS Code.</p>
+    </footer>
+
+    <script src ="script.js"></script>
+</body>
+</html>
