@@ -1,5 +1,5 @@
 # Train-reservation-site
-# 🚆 RailStream — Train Reservation System
+#  RailStream — Train Reservation System
 
 **RailStream** is a responsive front-end train ticket booking web application built with **HTML5, CSS3, and JavaScript**.
 
@@ -9,4 +9,4 @@
 - **Responsive Interface:** Smooth layout designed for both desktop and mobile browsers.
 
 🔗 **Live Demo:** [https://priyankabamne.github.io/Train-reservation-site/](https://priyankabamne.github.io/Train-reservation-site/)  
-👩‍💻 **Author:** [Priyanka Bamne](https://github.com)
+ **Author:** [Priyanka Bamne](https://github.com)
